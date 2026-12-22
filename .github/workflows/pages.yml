@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Merge update files
+        run: cp -r "Saule House website/Saule House update/." "Saule House website/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: 'Saule House website'
