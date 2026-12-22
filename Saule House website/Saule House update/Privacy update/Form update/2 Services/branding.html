@@ -133,6 +133,12 @@ section{padding:112px 0}
 .inq-send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.inq-send p{margin:0;font-size:13px;color:rgba(35,37,27,.6)}
 .inq-done p{font-size:15.5px;line-height:1.6;color:rgba(35,37,27,.82);max-width:30em}
 .inq-done .btn{margin-top:10px}
+.inq-done .ty-logo{display:block;width:84px;height:auto;margin:0 0 22px;filter:brightness(0)}
+.inq-done .next{list-style:none;margin:6px 0 22px;padding:0;border-top:1px solid rgba(35,37,27,.14)}
+.inq-done .next li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(35,37,27,.14);font-size:14px;line-height:1.55;color:rgba(35,37,27,.85)}
+.inq-done .next b{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin-bottom:2px}
+.inq-done .next .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--forest);color:var(--linen);display:grid;place-items:center;font-size:11px;font-weight:500;margin-top:1px}
+.inq-done .ty-note{margin:0 0 20px;font-size:13.5px;color:rgba(35,37,27,.7)}
 @media (prefers-reduced-motion:reduce){.opt,.pick-bar,.inq[open]{transition:none;animation:none}.opt:hover{transform:none}}
 .opt.addon{margin-top:20px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;padding:24px 30px;background:rgba(248,246,241,.94)}
 .addon .ad-l{flex:1 1 380px;max-width:620px}
@@ -355,10 +361,16 @@ footer .f-top,footer .f-row{align-items:flex-start}
       <div class="inq-send"><button class="btn dark" type="submit">Send project inquiry <span aria-hidden="true">↗</span></button><p>No pressure, no obligation.</p></div>
     </div>
     <div class="inq-done" id="inqDone" hidden>
-      <p class="eyebrow">Inquiry sent</p><h2>Thank you<span id="inqName"></span>.</h2>
-      <p>I'll reply personally within 2–3 business days with next steps and a time for a free intro call.</p>
-      <p class="inq-picked" id="inqPicked"></p>
-      <button class="btn dark" type="button" data-close>Done</button>
+      <img class="ty-logo" src="../img/logo.png" alt="Saule House" width="1078" height="626">
+      <p class="eyebrow">Inquiry received</p><h2>Thank you<span id="inqName"></span>.</h2>
+      <p>Your project inquiry is in. Here's what happens next:</p>
+      <ol class="next">
+        <li><span class="n">01</span><div><b>I review your inquiry</b>I’ll review your initial submission and learn more about the services you’re interested in.</div></li>
+        <li><span class="n">02</span><div><b>A more in-depth questionnaire</b>I’ll send you a follow-up questionnaire tailored to your project so I can better understand your goals, preferences, and vision.</div></li>
+        <li><span class="n">03</span><div><b>Your personalized video response</b>Once you’ve completed the questionnaire, I’ll record a personalized video walking you through my recommendations, answering your questions, and explaining the next steps for your project.</div></li>
+      </ol>
+      <p class="ty-note">You can expect to hear from me within 2–3 business days.</p>
+      <button class="btn dark" type="button" data-close>Back to the site</button>
     </div>
   </form>
 </dialog>
@@ -402,8 +414,8 @@ document.getElementById('inqForm').addEventListener('submit',async e=>{e.prevent
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0}
  catch(x){const body=encodeURIComponent('Name: '+n+'\nEmail: '+m+'\nPhone: '+document.getElementById('iPhone').value.trim()+'\nPreferred contact: '+ipref()+'\nInterested in: '+[...picks].join(', ')+'\nBusiness: '+document.getElementById('iBiz').value.trim()+'\n\n'+document.getElementById('iMsg').value.trim());err.innerHTML='Sorry, that didn’t send. <a href="mailto:saulehouse@gmail.com?subject='+encodeURIComponent('New project inquiry from '+n)+'&body='+body+'">Click here to email it to saulehouse@gmail.com</a> with your details already filled in.';btn.disabled=false;return}
  btn.disabled=false;err.textContent='';
- document.getElementById('inqName').textContent=', '+n.split(' ')[0];document.getElementById('inqPicked').textContent='You asked about: '+[...picks].join(', ')+'.';
- document.querySelector('.inq-body').hidden=true;document.getElementById('inqDone').hidden=false;
+ document.getElementById('inqName').textContent=', '+n.split(' ')[0];
+ document.querySelector('.inq-body').hidden=true;document.getElementById('inqDone').hidden=false;document.querySelector('.inq-card').scrollTop=0;
  f.reset();document.querySelectorAll('.ipref').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));picks.clear();syncPicks()});
 }
 </script>

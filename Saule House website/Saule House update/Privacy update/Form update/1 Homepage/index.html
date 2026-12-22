@@ -379,8 +379,8 @@ html.intro .hero-scrim{opacity:.55}
   <div class="wrap">
     <div class="process-intro reveal">
       <p class="eyebrow">How it works</p>
-      <h2>From first conversation<br>to final creation.</h2>
-      <p>Every project starts with understanding your vision, finding the right direction, and bringing it to life through a clear, collaborative process. No guesswork, no surprises.</p>
+      <h2>From first inquiry<br>to final creation.</h2>
+      <p>Every project starts with understanding your business, learning what you’re looking for, and finding the right direction. My process is designed to make getting started simple, personal, and thoughtful.</p>
     </div>
     <ol class="steps reveal" id="steps"></ol>
   </div>
@@ -518,6 +518,8 @@ textarea{height:76px;resize:vertical}
 .thanks .eyebrow{color:var(--moss);margin-bottom:10px}
 .thanks h3{font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.1;letter-spacing:.01em;text-transform:uppercase;margin:0 0 12px}
 .thanks-card>p{font-size:15px;line-height:1.6;color:rgba(35,37,27,.82);margin:0 0 22px}
+.thanks .ty-logo{display:block;width:84px;height:auto;margin:0 0 22px;filter:brightness(0)}
+.thanks .ty-note{margin:-12px 0 24px;font-size:13.5px;line-height:1.5;color:rgba(35,37,27,.7)}
 .next{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid rgba(35,37,27,.14)}
 .next li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(35,37,27,.14);font-size:14px;line-height:1.55;color:rgba(35,37,27,.85)}
 .next b{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin-bottom:2px}
@@ -580,10 +582,12 @@ footer{background:var(--forest);border-top:1px solid rgba(239,235,227,.12);paddi
   <div class="thanks-card">
     <img class="willow" src="img/willow-mark.png" alt="" width="900" height="780">
     <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l12 12M13 1 1 13"/></svg></button>
+    <img class="ty-logo" src="img/logo.png" alt="Saule House" width="1078" height="626">
     <p class="eyebrow">Inquiry received</p>
     <h3 id="thanksTitle">Thank you<span id="thanksName"></span>.</h3>
     <p>Your project inquiry is in. Here's what happens next:</p>
     <ol class="next" id="nextSteps"></ol>
+    <p class="ty-note">You can expect to hear from me within 2–3 business days.</p>
     <button class="btn done" type="button" data-close>Back to the site</button>
   </div>
 </dialog>
@@ -653,10 +657,10 @@ const projects=[
 
 
 const steps=[
- ['The introduction','We talk about your business, your goals, and what you’re looking to create. No cost, no pressure.'],
- ['The game plan','I’ll recommend the right approach, outline the scope, and map out the next steps.'],
- ['Design &amp; collaboration','Your vision takes shape. We share ideas, exchange feedback, and refine the details together.'],
- ['Launch &amp; ongoing support','Your project comes to life, and I’m here to help keep everything looking and working its best.']
+ ['The initial inquiry','Tell me a little about your business, the services you’re interested in, and what you have in mind.'],
+ ['The project questionnaire','I’ll send a follow-up questionnaire tailored to your project so I can learn more about your goals, preferences, and vision.'],
+ ['Your personalized response','I’ll review your answers and record a personalized video sharing my recommendations, answering your questions, and outlining the next steps.'],
+ ['Design &amp; creation','Once we’re ready to move forward, the creative process begins. I’ll bring your vision to life through thoughtful design, collaboration, and refinement.']
 ];
 $('#steps').innerHTML=steps.map(([t,d],i)=>`<li><span class="num">0${i+1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
 {const ol=$('#steps'),items=[...ol.children],nums=items.map(li=>li.querySelector('.num'));let raf=0;
@@ -700,9 +704,7 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0}
  catch(err){const body=encodeURIComponent('Name: '+n+'\nEmail: '+m+'\nPhone: '+$('#phone').value.trim()+'\nPreferred contact: '+pref()+'\nInterested in: '+(wants.join(', ')||'Not specified')+'\nBusiness: '+$('#biz').value.trim()+'\nWebsite: '+u+'\n\n'+$('#msg').value.trim());$('#sent').innerHTML='Sorry, that didn’t send. <a href="mailto:saulehouse@gmail.com?subject='+encodeURIComponent('New inquiry from '+n)+'&body='+body+'">Click here to email it to saulehouse@gmail.com</a> with your details already filled in.';btn.disabled=false;return}
  btn.disabled=false;$('#sent').textContent='';
- const steps=[['I review your inquiry','You’ll get a personal reply within 2–3 business days.']];
- if(review)steps.push(['Your free website review','I’ll record a short video walking through your current site, what’s working and the quickest wins.']);
- steps.push(['A free intro call','We’ll set up a time to talk through your goals and find the right fit. No cost, no pressure.']);
+ const steps=[['I review your inquiry','I’ll review your initial submission and learn more about the services you’re interested in.'],['A more in-depth questionnaire','I’ll send you a follow-up questionnaire tailored to your project so I can better understand your goals, preferences, and vision.'],['Your personalized video response','Once you’ve completed the questionnaire, I’ll record a personalized video walking you through my recommendations, answering your questions, and explaining the next steps for your project.']];
  $('#nextSteps').innerHTML=steps.map(([t,d],i)=>`<li><span class="n">0${i+1}</span><div><b>${t}</b>${d}</div></li>`).join('');
  $('#thanksName').textContent=', '+n.split(' ')[0];
  const dlg=$('#thanks');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
