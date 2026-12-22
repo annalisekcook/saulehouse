@@ -687,14 +687,14 @@ document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{c.
 document.addEventListener('click',e=>{const a=e.target.closest('[data-chip]');if(!a)return;document.querySelectorAll('.chip').forEach(c=>{if(c.textContent===a.dataset.chip)c.setAttribute('aria-pressed','true')});syncUrl()});
 const pref=()=>document.querySelector('.pref[aria-pressed=true]').dataset.pref,resetPref=()=>document.querySelectorAll('.pref').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));
 document.querySelectorAll('.pref').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.pref').forEach(x=>x.setAttribute('aria-pressed',x===b))));
-const FORM_TO='https://formsubmit.co/ajax/saulehouse@gmail.com';
+const FORM_TO='https://api.web3forms.com/submit',WF_KEY='44df8073-f575-4b1b-85dc-6810fdb8226d';
 $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('[type=submit]'),n=$('#name').value.trim(),m=$('#email').value.trim(),u=$('#url').value.trim();
  let msg='';if(!n||!/.+@.+\..+/.test(m))msg='Please add your name and a valid email.';else if(picked('Free website review')&&!u){msg='Add your current website so I can record your free review.';$('#url').focus()}else if(pref()!=='Email'&&!$('#phone').value.trim()){msg='Add a phone number so I can '+(pref()==='Phone call'?'call':'text')+' you.';$('#phone').focus()}
  if(msg){$('#sent').textContent=msg;return}
  if(f.querySelector('[name=_honey]').value)return;
  const review=picked('Free website review'),wants=[...document.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent);
  $('#sent').textContent='Sending…';btn.disabled=true;
- try{const r=await fetch(FORM_TO,{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New inquiry from '+n+' (saulehouse.com)',_template:'table',_replyto:m,Name:n,Email:m,Phone:$('#phone').value.trim(),'Preferred contact':pref(),'Interested in':wants.join(', ')||'Not specified',Business:$('#biz').value.trim(),Website:u,Message:$('#msg').value.trim()})});
+ try{const r=await fetch(FORM_TO,{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WF_KEY,subject:'New inquiry from '+n+' (saulehouse.com)',from_name:'Saule House website',name:n,email:m,phone:$('#phone').value.trim(),'Preferred contact':pref(),'Interested in':wants.join(', ')||'Not specified',business:$('#biz').value.trim(),website:u,message:$('#msg').value.trim()})});
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0}
  catch(err){const body=encodeURIComponent('Name: '+n+'\nEmail: '+m+'\nPhone: '+$('#phone').value.trim()+'\nPreferred contact: '+pref()+'\nInterested in: '+(wants.join(', ')||'Not specified')+'\nBusiness: '+$('#biz').value.trim()+'\nWebsite: '+u+'\n\n'+$('#msg').value.trim());$('#sent').innerHTML='Sorry, that didn’t send. <a href="mailto:saulehouse@gmail.com?subject='+encodeURIComponent('New inquiry from '+n)+'&body='+body+'">Click here to email it to saulehouse@gmail.com</a> with your details already filled in.';btn.disabled=false;return}
  btn.disabled=false;$('#sent').textContent='';
