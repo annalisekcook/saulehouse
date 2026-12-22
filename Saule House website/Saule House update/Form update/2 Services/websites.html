@@ -375,7 +375,7 @@ document.querySelectorAll('.q.rv').forEach(q=>rv.observe(q));
 document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=!q.classList.contains('open');q.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
 const picks=new Set(),bar=document.getElementById('pickBar'),dlg=document.getElementById('inq');
 const syncPicks=()=>{document.querySelectorAll('.opt').forEach(c=>{const on=picks.has(c.dataset.opt);c.classList.toggle('on',on);c.querySelector('.opt-add').setAttribute('aria-pressed',on)});
- document.querySelectorAll('.ichip').forEach(c=>c.setAttribute('aria-pressed',picks.has(c.dataset.opt)));
+ document.querySelectorAll('.ichip:not(.ipref)').forEach(c=>c.setAttribute('aria-pressed',picks.has(c.dataset.opt)));
  const n=picks.size;document.getElementById('pickCount').textContent=n+' selected';document.getElementById('pickList').textContent=[...picks].join(' · ');
  if(n&&!dlg.open){bar.hidden=false;requestAnimationFrame(()=>bar.classList.add('show'))}else{bar.classList.remove('show')}};
 bar.addEventListener('transitionend',()=>{if(!bar.classList.contains('show'))bar.hidden=true});
@@ -395,7 +395,7 @@ document.getElementById('inqForm').addEventListener('submit',async e=>{e.prevent
  if(ipref()!=='Email'&&!document.getElementById('iPhone').value.trim()){err.textContent='Add a phone number so I can '+(ipref()==='Phone call'?'call':'text')+' you.';return}
  if(f.querySelector('[name=_honey]').value)return;
  err.textContent='Sending…';btn.disabled=true;
- try{const r=await fetch('https://formsubmit.co/ajax/saulehouse@gmail.com',{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New project inquiry from '+n+' (saulehouse.com)',_template:'table',_replyto:m,Name:n,Email:m,Phone:document.getElementById('iPhone').value.trim(),'Preferred contact':ipref(),'Interested in':[...picks].join(', '),Business:document.getElementById('iBiz').value.trim(),Message:document.getElementById('iMsg').value.trim(),Page:document.title})});
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'44df8073-f575-4b1b-85dc-6810fdb8226d',subject:'New project inquiry from '+n+' (saulehouse.com)',from_name:'Saule House website',name:n,email:m,phone:document.getElementById('iPhone').value.trim(),'Preferred contact':ipref(),'Interested in':[...picks].join(', '),business:document.getElementById('iBiz').value.trim(),message:document.getElementById('iMsg').value.trim(),page:document.title})});
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0}
  catch(x){const body=encodeURIComponent('Name: '+n+'\nEmail: '+m+'\nPhone: '+document.getElementById('iPhone').value.trim()+'\nPreferred contact: '+ipref()+'\nInterested in: '+[...picks].join(', ')+'\nBusiness: '+document.getElementById('iBiz').value.trim()+'\n\n'+document.getElementById('iMsg').value.trim());err.innerHTML='Sorry, that didn’t send. <a href="mailto:saulehouse@gmail.com?subject='+encodeURIComponent('New project inquiry from '+n)+'&body='+body+'">Click here to email it to saulehouse@gmail.com</a> with your details already filled in.';btn.disabled=false;return}
  btn.disabled=false;err.textContent='';
