@@ -555,7 +555,7 @@ textarea{height:76px;resize:vertical}
       
       <div><label for="phone">Phone number <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"></div>
       <div><label for="msg">Tell me about your project</label><textarea id="msg" name="msg" placeholder="What does your business do? What are you hoping to create or improve?"></textarea></div>
-      <fieldset class="prefs"><legend>How should I reach you? <span class="opt">Pick one</span></legend><div class="chips" id="prefs"><button type="button" class="pref" aria-pressed="true" data-pref="Email">Email</button><button type="button" class="pref" aria-pressed="false" data-pref="Phone call">Phone call</button><button type="button" class="pref" aria-pressed="false" data-pref="Text message">Text message</button></div></fieldset>
+      <fieldset class="prefs"><legend>How would you prefer I contact you? <span class="opt">Pick one</span></legend><div class="chips" id="prefs"><button type="button" class="pref" aria-pressed="true" data-pref="Email">Email</button><button type="button" class="pref" aria-pressed="false" data-pref="Text message">Text message</button><button type="button" class="pref" aria-pressed="false" data-pref="No preference">No preference</button></div></fieldset>
       <div class="send-wrap"><button class="send" type="submit">Send project inquiry <span aria-hidden="true">↗</span></button><p class="reassure">No pressure, no obligation. Just a conversation about what's possible.</p></div>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="sent" id="sent" role="status"></p>
@@ -689,7 +689,7 @@ const pref=()=>document.querySelector('.pref[aria-pressed=true]').dataset.pref,r
 document.querySelectorAll('.pref').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.pref').forEach(x=>x.setAttribute('aria-pressed',x===b))));
 const FORM_TO='https://api.web3forms.com/submit',WF_KEY='44df8073-f575-4b1b-85dc-6810fdb8226d';
 $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('[type=submit]'),n=$('#name').value.trim(),m=$('#email').value.trim(),u=$('#url').value.trim();
- let msg='';if(!n||!/.+@.+\..+/.test(m))msg='Please add your name and a valid email.';else if(picked('Free website review')&&!u){msg='Add your current website so I can record your free review.';$('#url').focus()}else if(pref()!=='Email'&&!$('#phone').value.trim()){msg='Add a phone number so I can '+(pref()==='Phone call'?'call':'text')+' you.';$('#phone').focus()}
+ let msg='';if(!n||!/.+@.+\..+/.test(m))msg='Please add your name and a valid email.';else if(picked('Free website review')&&!u){msg='Add your current website so I can record your free review.';$('#url').focus()}else if(pref()==='Text message'&&!$('#phone').value.trim()){msg='Add a phone number so I can text you.';$('#phone').focus()}
  if(msg){$('#sent').textContent=msg;return}
  if(f.querySelector('[name=_honey]').value)return;
  const review=picked('Free website review'),wants=[...document.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent);
