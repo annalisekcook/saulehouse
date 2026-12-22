@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: Merge update files
-        run: cp -r "Saule House website/Saule House update/." "Saule House website/"
+        run: cd "Saule House website" && cp -r "Saule House update/." . && find "Saule House update" -path '*1 Homepage/index.html' -exec cp {} index.html \; && find "Saule House update" -path '*2 Services/*.html' -exec cp {} services/ \; && rm -rf "Form update"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: 'Saule House website'
